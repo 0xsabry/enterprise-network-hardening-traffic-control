@@ -1,0 +1,7 @@
+# Normalize documentation across operating systems.
+* text=auto
+*.md text eol=lf
+
+# Packet Tracer and media assets are binary.
+*.pkt binary
+*.png binary
