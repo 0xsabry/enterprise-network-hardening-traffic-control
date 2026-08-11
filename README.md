@@ -28,6 +28,12 @@ This project models an enterprise network designed around **segmentation, contro
 
 The design applies defense-in-depth at Layers 2 and 3: VLAN boundaries isolate departments, DHCP supports scalable address assignment, multi-area OSPF provides efficient internal routing, and extended ACLs enforce which flows are allowed to reach sensitive resources. The complete topology and its configuration are available in the included Cisco Packet Tracer file.
 
+<p align="center">
+  <img src="assets/enterprise-network-topology.png" alt="Cisco Packet Tracer enterprise topology with segmented wired and wireless VLAN zones, routers, switches, servers, and OSPF routing" width="100%" />
+</p>
+
+<p align="center"><em>Packet Tracer topology: segmented wired and wireless zones, core routing, access switching, and protected server infrastructure.</em></p>
+
 ## Security Architecture
 
 ```text
@@ -122,6 +128,8 @@ The infrastructure was audited through traffic-filtering simulations to validate
 ```text
 .
 ├── enterprise-network-hardening.pkt      # Cisco Packet Tracer topology and configuration
+├── assets/
+│   └── enterprise-network-topology.png   # Packet Tracer topology preview
 ├── README.md                             # Project documentation
 ├── .gitattributes                        # Binary asset handling
 └── .gitignore                            # Local workspace exclusions
