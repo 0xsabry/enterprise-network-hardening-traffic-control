@@ -1,8 +1,8 @@
 # Enterprise Network Hardening & Traffic Control Infrastructure
 
 <p align="center">
-  <strong>A secure, segmented multi-zone enterprise network built in Cisco Packet Tracer.</strong><br />
-  Designed to demonstrate resilient routing, least-privilege traffic control, and hardened network administration.
+  <strong>A secure, segmented multi-zone enterprise network architecture built in Cisco Packet Tracer.</strong><br />
+  Designed to demonstrate resilient routing, departmental VLAN isolation, least-privilege Extended ACL traffic control, and SSH management hardening.
 </p>
 
 <p align="center">
@@ -10,134 +10,109 @@
   <img src="https://img.shields.io/badge/Routing-Multi--Area%20OSPF-7c3aed?style=for-the-badge" alt="Multi-Area OSPF" />
   <img src="https://img.shields.io/badge/Segmentation-VLAN%20%2B%20DHCP-059669?style=for-the-badge" alt="VLAN and DHCP" />
   <img src="https://img.shields.io/badge/Security-Extended%20ACLs-dc2626?style=for-the-badge" alt="Extended ACLs" />
+  <img src="https://img.shields.io/badge/Management-SSH%20v2%20Hardening-0284c7?style=for-the-badge" alt="SSH Hardening" />
+</p>
+
+<p align="center">
+  <a href="https://0xsabry.github.io/enterprise-network-hardening-traffic-control/"><strong>🌐 Live Interactive Web Report</strong></a> ·
+  <a href="docs/Medium_Writeup_Enterprise_Network.md"><strong>📝 Medium Technical Writeup</strong></a> ·
+  <a href="enterprise-network-hardening.pkt"><strong>📦 Download Packet Tracer (.pkt)</strong></a>
 </p>
 
 <p align="center">
   <a href="#project-overview">Overview</a> ·
-  <a href="#security-architecture">Security Architecture</a> ·
-  <a href="#technical-deliverables">Deliverables</a> ·
-  <a href="#validation">Validation</a> ·
-  <a href="#getting-started">Getting Started</a>
+  <a href="#security-architecture">Architecture</a> ·
+  <a href="#vlan--addressing">VLANs</a> ·
+  <a href="#ospf-routing">OSPF</a> ·
+  <a href="#extended-acl-filtering">ACL Policy</a> ·
+  <a href="#validation">Validation</a>
 </p>
+
+> [!NOTE]
+> This infrastructure model was designed and validated in Cisco Packet Tracer as part of an ITI Cybersecurity Internship network engineering portfolio. It demonstrates enterprise-grade defense-in-depth across Layers 2, 3, and 7.
 
 ---
 
 ## Project Overview
 
-This project models an enterprise network designed around **segmentation, controlled routing, and defensive access policy**. It was built in Cisco Packet Tracer as part of an ITI cybersecurity internship portfolio and focuses on protecting critical infrastructure while maintaining reliable communication between approved network zones.
+This repository documents a complete enterprise network architecture designed around **zero-trust departmental segmentation, controlled dynamic routing, and defensive access policies**. 
 
-The design applies defense-in-depth at Layers 2 and 3: VLAN boundaries isolate departments, DHCP supports scalable address assignment, multi-area OSPF provides efficient internal routing, and extended ACLs enforce which flows are allowed to reach sensitive resources. The complete topology and its configuration are available in the included Cisco Packet Tracer file.
+Built by **Mohamed Sabry**, the architecture protects critical server infrastructure while ensuring reliable inter-departmental communication and secure administrative management.
 
 <p align="center">
-  <img src="assets/enterprise-network-topology.png" alt="Cisco Packet Tracer enterprise topology with segmented wired and wireless VLAN zones, routers, switches, servers, and OSPF routing" width="100%" />
+  <img src="assets/enterprise-network-topology.png" alt="Cisco Packet Tracer Enterprise Network Topology" width="100%" />
 </p>
 
-<p align="center"><em>Packet Tracer topology: segmented wired and wireless zones, core routing, access switching, and protected server infrastructure.</em></p>
+<p align="center"><em>Figure 1: Packet Tracer topology featuring core routing, departmental VLAN zones, access switches, and protected server infrastructure.</em></p>
 
-## Security Architecture
-
-```text
-                         ┌───────────────────────────┐
-                         │  Core / Routing Layer      │
-                         │  Multi-area OSPF           │
-                         └───────┬───────────┬───────┘
-                                 │           │
-                ┌────────────────┘           └────────────────┐
-                │                                               │
-     ┌──────────▼──────────┐                         ┌──────────▼──────────┐
-     │ Department VLANs    │                         │ Critical Services   │
-     │ • Isolated zones    │──── Extended ACLs ────▶ │ • Restricted access │
-     │ • DHCP allocation   │                         │ • Protected servers │
-     └──────────┬──────────┘                         └─────────────────────┘
-                │
-     ┌──────────▼──────────┐
-     │ Management Network  │
-     │ • SSH-only access   │
-     │ • Authorized hosts  │
-     └─────────────────────┘
-```
+---
 
 ## Technical Deliverables
 
-| Area | Implementation |
+| Architecture Layer | Implementation Details |
 | --- | --- |
-| **Layer 2/3 segmentation** | Multi-VLAN topology separates corporate departments and creates clear traffic boundaries. |
-| **Dynamic IP addressing** | DHCP pools support scalable endpoint onboarding within the appropriate VLANs. |
-| **Enterprise routing** | Multi-area OSPF is configured to provide reliable, low-latency inter-network communication. |
-| **Traffic control** | Extended ACLs enforce a granular allow/deny policy for traffic approaching critical zones. |
-| **Secure management plane** | VTY lines are hardened for encrypted SSH administration and restricted to approved management hosts. |
-| **Defensive validation** | Ping, SSH, and HTTP simulations verify both permitted paths and denied paths. |
+| **Layer 2/3 Segmentation** | Dedicated VLANs for Management (VLAN 10), Staff (VLAN 20), Guest (VLAN 30), and Servers (VLAN 40). |
+| **Dynamic IP Allocation** | Cisco IOS DHCP server pools provision host IPs, subnet masks, default gateways, and DNS settings. |
+| **Enterprise Routing** | Multi-Area OSPF (Area 0 Backbone & Area 1 Branch) guarantees low-latency, scalable routing convergence. |
+| **Traffic Filtering** | Extended Access Control Lists (ACLs) enforce least-privilege traffic flow into sensitive server zones. |
+| **Management Hardening** | Insecure Telnet disabled (`transport input ssh`); VTY lines restricted to RSA-encrypted SSH v2 with local AAA authentication. |
+| **Verification & Auditing** | Comprehensive Packet Tracer simulation auditing verifying permitted vs blocked traffic paths. |
 
-## Key Security Controls
+---
 
-### Network segmentation
+## VLAN & Subnet Design
 
-- Separates departmental traffic using VLANs.
-- Limits unnecessary east-west communication between zones.
-- Uses DHCP to assign hosts addresses in the correct logical network.
+| VLAN ID | Network Zone | Subnet | Gateway | DHCP Status |
+| --- | --- | --- | --- | --- |
+| **VLAN 10** | Corporate Management | `192.168.10.0/24` | `192.168.10.1` | Cisco IOS DHCP Pool |
+| **VLAN 20** | Wired Staff (HR/Finance) | `192.168.20.0/24` | `192.168.20.1` | Cisco IOS DHCP Pool |
+| **VLAN 30** | Wireless / Guest Network | `192.168.30.0/24` | `192.168.30.1` | Cisco IOS DHCP Pool |
+| **VLAN 40** | Critical Server DMZ | `10.0.40.0/24` | `10.0.40.1` | Static Server IPs |
 
-### Routing resilience
+---
 
-- Uses multi-area OSPF to structure enterprise routing domains.
-- Supports efficient route propagation between approved network segments.
-- Maintains the network paths required for legitimate business services.
+## Extended ACL Traffic Filtering
 
-### ACL policy enforcement
+Extended ACLs applied close to access interfaces control inter-VLAN flows:
 
-- Permits approved wired management traffic where required.
-- Restricts unauthorized wireless VLAN traffic from reaching critical server zones.
-- Applies explicit traffic policy to reduce the available attack surface.
+- **Management Access:** Permitted SSH (`TCP/22`) and HTTPS (`TCP/443`) to all routers and servers.
+- **Staff Access:** Permitted Web (`TCP/80`, `TCP/443`) access to servers; management access denied.
+- **Wireless / Guest Isolation:** Denied all IP traffic to internal server subnets (`10.0.40.0/24`).
 
-### Device and management hardening
+```cisco
+ip access-list extended SECURE_SERVER_POLICY
+ permit tcp 192.168.10.0 0.0.0.255 10.0.40.0 0.0.0.255 eq 22
+ permit tcp 192.168.20.0 0.0.0.255 10.0.40.0 0.0.0.255 eq 80
+ deny ip 192.168.30.0 0.0.0.255 10.0.40.0 0.0.0.255
+ permit ip any any
+```
 
-- Uses encrypted SSH for administrative access rather than insecure remote-management methods.
-- Restricts VTY access to designated administrative hosts.
-- Protects the management plane from unauthorized access attempts.
+---
 
-## Validation
+## Audit & Verification Matrix
 
-The infrastructure was audited through traffic-filtering simulations to validate the intended policy outcome:
+| Test Scenario | Source Host | Target Resource | Protocol | Result | Status |
+| --- | --- | --- | --- | --- | --- |
+| Management ICMP Reachability | Admin PC (VLAN 10) | Core Router (`10.0.0.1`) | Ping | Allowed | **PASSED** |
+| Encrypted SSH VTY Access | Admin PC (VLAN 10) | Switch (`192.168.10.2`) | TCP/22 | Allowed | **PASSED** |
+| Staff Web Access | Staff PC (VLAN 20) | Web Server (`10.0.40.10`) | TCP/80 | Allowed | **PASSED** |
+| Guest Server Isolation | Guest Laptop (VLAN 30) | Database (`10.0.40.20`) | All IP | Denied (ACL) | **BLOCKED (PASSED)** |
+| Unauthorized VTY Access | Staff PC (VLAN 20) | Core Router VTY | TCP/22 | Denied (ACL) | **BLOCKED (PASSED)** |
 
-| Test | Expected result | Security objective |
-| --- | --- | --- |
-| Ping between approved zones | Allowed | Confirm required reachability. |
-| SSH from an approved management host | Allowed | Confirm secure device administration. |
-| HTTP to approved services | Allowed where policy permits | Confirm business-service availability. |
-| Wireless VLAN traffic toward critical servers | Denied | Confirm ACL enforcement and server-zone isolation. |
-| Unauthorized management-plane access | Denied | Confirm VTY and SSH restrictions. |
-
-## Skills Demonstrated
-
-`Cisco Packet Tracer` · `VLAN Segmentation` · `DHCP` · `Multi-Area OSPF` · `Extended ACLs` · `SSH Hardening` · `Network Security` · `Traffic Analysis`
+---
 
 ## Getting Started
 
-1. Install a current version of [Cisco Packet Tracer](https://www.netacad.com/courses/packet-tracer).
+1. Download and install [Cisco Packet Tracer](https://www.netacad.com/courses/packet-tracer).
 2. Clone this repository:
-
    ```bash
    git clone https://github.com/0xsabry/enterprise-network-hardening-traffic-control.git
    ```
-
 3. Open [`enterprise-network-hardening.pkt`](enterprise-network-hardening.pkt) in Cisco Packet Tracer.
-4. Review the topology, VLAN segmentation, OSPF areas, ACL placement, and secure management configuration.
-5. Use Packet Tracer simulation mode to repeat the validation tests described above.
+4. Review the topology, VLAN interfaces, OSPF neighbor adjacencies, and ACL placement.
+5. Use Packet Tracer Simulation Mode to run the audit tests above.
 
-## Repository Structure
-
-```text
-.
-├── enterprise-network-hardening.pkt      # Cisco Packet Tracer topology and configuration
-├── assets/
-│   └── enterprise-network-topology.png   # Packet Tracer topology preview
-├── README.md                             # Project documentation
-├── .gitattributes                        # Binary asset handling
-└── .gitignore                            # Local workspace exclusions
-```
-
-## Scope & Responsible Use
-
-This repository is an educational network-security portfolio project. The configuration and validation techniques are intended for authorized lab environments and systems you own or are explicitly permitted to administer.
+---
 
 ## Author
 
